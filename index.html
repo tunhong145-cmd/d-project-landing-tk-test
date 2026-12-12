@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#f7f2eb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#2a211b" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="香檳弧光 C 版測試環境。金額和試算結果僅為介面示範，不受理真實申請。">
+  <title>TK 測試倉庫｜香檳弧光 C 版</title>
+  <link rel="stylesheet" href="c-champagne-arc.css">
+  <link rel="stylesheet" href="tk-test.css">
+  <script src="tk-test-flow.js" defer></script>
+</head>
+<body>
+<main class="app champagne-arc">
+  <header class="intro-module">
+    <img class="optical-hero-image" src="c-champagne-arc.webp" width="1040" height="520" fetchpriority="high" alt="">
+    <div class="copper-brand"><span class="copper-service">線上額度試算</span><span class="tk-test-badge">TK 測試倉庫 · C 版</span></div>
+    <div class="top"><h1>快速額度試算<span>香檳弧光・介面展示</span></h1></div>
+    <p>下方使用示範金額，不提供貸款或受理真實申請。</p>
+  </header>
+
+  <section id="calculator" class="screen">
+    <div class="calculator-panel">
+      <div class="amount">
+        <label for="amount">示範金額</label><strong id="amount-value">NT$ 100,000</strong>
+        <input id="amount" type="range" min="100000" max="1000000" step="50000" value="100000" aria-valuetext="新台幣 100,000 元">
+        <div class="limits"><span>NT$ 100,000</span><span>NT$ 1,000,000</span></div>
+      </div>
+      <div class="term-section">
+        <h2>還款期數</h2>
+        <div class="terms choices" role="group" aria-label="示範還款期數">
+          <button type="button" data-term="24" aria-pressed="false">24期</button>
+          <button type="button" data-term="36" aria-pressed="false">36期</button>
+          <button type="button" data-term="60" class="selected" aria-pressed="true">60期</button>
+          <button type="button" data-term="84" aria-pressed="false">84期</button>
+          <button type="button" data-term="120" aria-pressed="false">120期</button>
+          <button type="button" data-term="144" aria-pressed="false">144期</button>
+          <button type="button" data-term="180" aria-pressed="false">180期</button>
+          <button type="button" data-term="240" aria-pressed="false">240期</button>
+          <button type="button" data-term="300" aria-pressed="false">300期</button>
+          <button type="button" data-term="360" aria-pressed="false">360期</button>
+        </div>
+      </div>
+      <details class="purpose-section">
+        <summary><span>示範用途</span><strong id="purpose-value">日常資金調度</strong><b aria-hidden="true">⌄</b></summary>
+        <div class="purposes choices" role="group" aria-label="試算版面用途示意">
+          <button type="button" class="selected" aria-pressed="true">日常資金調度</button>
+          <button type="button" aria-pressed="false">整合既有貸款</button>
+          <button type="button" aria-pressed="false">自營生意備款</button>
+          <button type="button" aria-pressed="false">家庭臨時支出</button>
+          <button type="button" aria-pressed="false">設備工具添購</button>
+          <button type="button" aria-pressed="false">其他資金安排</button>
+        </div>
+      </details>
+      <div class="result">
+        <div class="payment-row">
+          <div><p>每月應還（示意）</p><strong id="payment">NT$ 1,775</strong></div>
+          <div class="rate-block"><span>示範年利率</span><b id="rate">2.5%</b></div>
+        </div>
+        <details class="cost-details"><summary>查看試算明細<span aria-hidden="true">›</span></summary>
+          <div class="metrics"><div><span>總利息</span><b id="interest"></b></div><div><span>總還款</span><b id="total"></b></div></div>
+        </details>
+      </div>
+    </div>
+    <div class="apply-dock">
+      <div class="tk-test-signal"><strong>測試模式</strong><span>試算數字只留在此頁，不收集或上傳資料。</span></div>
+      <a href="apply.html" class="primary tk-test-link" id="apply">前往模擬送件</a>
+    </div>
+    <p class="disclaimer">本頁僅為介面和事件測試。試算結果不構成貸款條件、核准或撥款承諾。</p>
+  </section>
+  <noscript><p class="disclaimer">開啟 JavaScript 可操作本地試算。</p></noscript>
+</main>
+</body>
+</html>
