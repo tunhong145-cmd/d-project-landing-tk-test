@@ -4,7 +4,23 @@
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_F9QbR2X9iJp62lf3aJnh8w_NXlYl3aD';
   const api = SUPABASE_URL + '/rest/v1/';
   const headers = {apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type':'application/json'};
-  const byId = id => document.getElementById(id);
+  // Keep both the application and LINE summary out of document-level form scanning.
+  // The form stays usable in older webviews; there we skip the marketing SDK.
+  const application = document.getElementById('c-application');
+  const styles = application.attachShadow && document.querySelector('link[rel="stylesheet"]');
+  let privateUI = null;
+  if (styles) {
+    const content = document.createElement('div');
+    content.className = 'jade';
+    const sheet = styles.cloneNode();
+    try { privateUI = application.attachShadow({mode:'closed'}); } catch (_) {}
+    if (privateUI) {
+      content.append(...application.childNodes);
+      privateUI.append(sheet,content);
+      application.setAttribute('data-private-controls','');
+    }
+  }
+  const byId = id => privateUI?.getElementById(id) || document.getElementById(id);
   const form = byId('lead-form');
   const submit = byId('submit-button');
   const back = byId('c-return-to-estimate');
@@ -243,7 +259,7 @@
         textarea.setAttribute('readonly', '');
         textarea.style.position = 'fixed';
         textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
+        (privateUI || document.body).appendChild(textarea);
         textarea.select();
         copied = document.execCommand('copy');
         textarea.remove();
