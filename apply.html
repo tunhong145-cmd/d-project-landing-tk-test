@@ -5,20 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="theme-color" content="#f7f2eb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#2a211b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f6e9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#f7f6e9" media="(prefers-color-scheme: dark)">
   <title>模擬送件｜TK 測試倉庫 C 版</title>
-  <link rel="stylesheet" href="c-champagne-arc.css">
-  <link rel="stylesheet" href="tk-test.css">
+  <link rel="stylesheet" href="tk-test.css?v=20261216-jade1">
   <script src="tk-test-flow.js" defer></script>
 </head>
-<body>
-<main class="app champagne-arc copper-c-form">
-  <header class="intro-module">
-    <div class="copper-brand"><span class="copper-service">香檳弧光</span><span class="tk-test-badge">TK 測試倉庫 · C 版</span></div>
-    <div class="top"><a class="form-back" href="./" aria-label="返回示範試算">‹</a><h1>模擬送件<span>只供事件測試</span></h1></div>
+<body class="jade">
+<main class="app tk-step">
+  <header class="intro-module" id="c-estimate-header">
+    <div class="art" aria-hidden="true">
+      <img src="jade.webp" width="1160" height="580" fetchpriority="high" alt="">
+
+    </div>
+    <div class="hero-text">
+      <p class="signature"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M1 18 7 6h5l-6 12zm8 0 6-12h5l-6 12zM17 18l4-8 2 4-2 4z"/></svg>TK 測試倉庫 · C 版</p>
+      <h1>模擬送件<span>青嵐玉境</span></h1>
+      <p class="max">只供事件測試，不建立訂單。</p>
+    </div>
   </header>
-  <section id="application" class="screen" aria-labelledby="test-heading">
+  <section id="application" class="screen panel" aria-labelledby="test-heading">
     <div class="application-heading">
       <h2 id="test-heading">確認模擬提交</h2>
       <p>此頁不收集姓名、電話或財務資料；送出不會建立訂單。</p>
@@ -31,6 +37,7 @@
     </form>
     <noscript><p class="disclaimer">需開啟 JavaScript 才能執行模擬。此頁不受理正式申請。</p></noscript>
   </section>
+  <a class="return-link" href="./">返回試算首頁</a>
 </main>
 </body>
 </html>
