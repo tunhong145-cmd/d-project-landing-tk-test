@@ -39,38 +39,7 @@
     });
     for (const button of purposes) button.addEventListener('click', () => {
       choose(purposes, button);
-      document.querySelector('#purpose-value').textContent = button.textContent;
-      document.querySelector('.purpose-section').open = false;
     });
     render();
   }
-
-  const form = document.querySelector('#tk-test-form');
-  if (!form) return;
-  const consent = document.querySelector('#tk-test-consent');
-  const submit = document.querySelector('#tk-test-submit');
-  const notification = document.querySelector('#tk-test-error');
-  let submitting = false;
-  const update = () => { submit.disabled = submitting || !consent.checked; };
-  consent.addEventListener('change', update);
-  window.addEventListener('pageshow', () => {
-    submitting = false;
-    update();
-  });
-  update();
-
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!consent.checked || submitting || !event.isTrusted) return;
-    submitting = true;
-    update();
-    try {
-      sessionStorage.setItem('tk-test-c:pending-success', JSON.stringify({kind: 'synthetic', createdAt: Date.now()}));
-      window.location.replace(new URL('success.html', window.location.href));
-    } catch (error) {
-      notification.textContent = '瀏覽器未允許此次分頁測試。未送出事件，可允許工作階段儲存後再試。';
-      submitting = false;
-      update();
-    }
-  });
 })();

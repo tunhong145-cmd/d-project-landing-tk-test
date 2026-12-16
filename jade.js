@@ -4,12 +4,14 @@ const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const minimal = matchMedia('(prefers-reduced-motion: reduce)');
 const icons = {
+ mark: '<path fill="currentColor" stroke="none" d="M1 18 7 6h5l-6 12zm8 0 6-12h5l-6 12zM17 18l4-8 2 4-2 4z"/>',
  wallet: '<path d="M20 8V6.5H5a2 2 0 0 1-.4-4L16 1v5M3 5v13a3 3 0 0 0 3 3h14v-4m1-6h-5a3 3 0 1 0 0 6h5z"/><path d="M16 14h.2"/>',
  date: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 15l3 3 6-5"/>',
  purpose: '<path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
  down: '<path d="m5 9 7 7 7-7"/>',
  right: '<path d="m9 5 7 7-7 7"/>',
  signal:'<path d="M2 13h5l3-8 4 14 3-8 2 2h3"/>',
+ arrow:'<path d="M2 12h19M14 5l7 7-7 7"/>',
  close:'<path d="m6 6 12 12M6 18 18 6"/>'
 };
 for(const node of $$('[data-icon]')){
@@ -28,7 +30,7 @@ function decorate(){
 }
 decorate();
 
-// Let tk-test-flow.js calculate the quote before animating the displayed values.
+// Format the calculator’s displayed quote without changing the calculation.
 const range=$('#amount');
 let frame, current;
 function setCurrency(node,value){
@@ -64,15 +66,20 @@ for(const b of $$('[data-term]'))b.addEventListener('click',()=>{
  }
 });
 update(true);
-const modal=$('#costs');
-const close=()=>modal.close?modal.close():modal.removeAttribute('open');
-$('#detail').onclick=()=>modal.showModal?modal.showModal():modal.setAttribute('open','');
-modal.querySelector('.dialog-head button').onclick=close;
-modal.addEventListener('click',e=>{
- if(e.target!==modal)return;
- const box=modal.getBoundingClientRect();
- if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)close();
-});
+for(const [id,selector] of [['#costs','#detail'],['#uses','#purpose']]){
+ const modal=$(id);
+ const close=()=>modal.close?modal.close():modal.removeAttribute('open');
+ $(selector).onclick=()=>modal.showModal?modal.showModal():modal.setAttribute('open','');
+ modal.querySelector('.dialog-head button').onclick=close;
+ modal.addEventListener('click',e=>{
+  if(e.target!==modal)return;
+  const box=modal.getBoundingClientRect();
+  if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)close();
+ });
+ for(const choice of modal.querySelectorAll('.purposes button')){
+  choice.addEventListener('click',()=>{$('#purpose-value').textContent=choice.textContent;close()});
+ }
+}
 })();
 
 (() => {
